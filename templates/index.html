@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Digital Wellness & Neurotech Insights</h1>
+    <p>
+      NeuroBalance combines <strong>behavioral data</strong> (sleep, work, screen time)
+      with <strong>neurotech-style signals</strong> (heart rate variability,
+      skin conductance, focus sensors) to estimate your overall mental load and wellbeing.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('new_assessment') }}">Run an Assessment</a>
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">View Dashboard</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h2>Latest Snapshot</h2>
+    {% if latest %}
+      <p><strong>User:</strong> {{ latest.name or "Anonymous" }}</p>
+      <p><strong>Mental Load:</strong> {{ latest.mental_load_score }}</p>
+      <p><strong>Stress Index:</strong> {{ latest.stress_index }}</p>
+      <p><strong>Focus Stability:</strong> {{ latest.focus_stability }}</p>
+      <p><strong>Fatigue Score:</strong> {{ latest.fatigue_score }}</p>
+      <p class="timestamp">Recorded at {{ latest.created_at.strftime("%d %b %Y, %H:%M") }}</p>
+    {% else %}
+      <p>No assessments yet. Start by running your first digital wellness check.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="info-grid">
+  <div class="info-card">
+    <h3>What is Digital Wellness?</h3>
+    <p>
+      Digital wellness is about finding a healthy balance between technology use
+      and mental health. We look at <em>screen time</em>, <em>sleep</em>, and <em>workload</em>
+      to understand your mental load.
+    </p>
+  </div>
+  <div class="info-card">
+    <h3>Neurotech Signals</h3>
+    <p>
+      Neurotechnology sensors like <strong>HRV</strong> and <strong>skin conductance</strong>
+      can indirectly reflect stress, fatigue, and focus. This platform simulates how such data
+      could be combined into wellness scores.
+    </p>
+  </div>
+  <div class="info-card">
+    <h3>Wearable Integration</h3>
+    <p>
+      You can register a wearable device, store pairing information, and use its metrics
+      to enrich your wellness profile.
+    </p>
+  </div>
+</section>
+{% endblock %}
+

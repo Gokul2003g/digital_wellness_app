@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Assessment History</h1>
+<p class="subtitle">
+  Detailed log of all recorded digital wellness assessments.
+</p>
+
+{% if not assessments %}
+  <p>No assessments recorded yet.</p>
+{% else %}
+<table class="history-table">
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Name</th>
+      <th>Mental Load</th>
+      <th>Stress Index</th>
+      <th>Focus Stability</th>
+      <th>Fatigue Score</th>
+      <th>Sleep (h)</th>
+      <th>Work (h)</th>
+      <th>Screen (h)</th>
+      <th>HRV</th>
+      <th>Device</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in assessments %}
+    <tr>
+      <td>{{ a.created_at.strftime("%d %b %Y %H:%M") }}</td>
+      <td>{{ a.name or "Anonymous" }}</td>
+      <td>{{ a.mental_load_score }}</td>
+      <td>{{ a.stress_index }}</td>
+      <td>{{ a.focus_stability }}</td>
+      <td>{{ a.fatigue_score }}</td>
+      <td>{{ a.sleep_hours }}</td>
+      <td>{{ a.work_hours }}</td>
+      <td>{{ a.screen_time_hours }}</td>
+      <td>{{ a.hrv }}</td>
+      <td>
+        {% if a.device_name %}
+          {{ a.device_name }}{% if a.is_paired %} (paired){% endif %}
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
+

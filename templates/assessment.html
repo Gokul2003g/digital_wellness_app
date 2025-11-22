@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New Digital Wellness Assessment</h1>
+<p class="subtitle">
+  Fill in your lifestyle details and neurotech sensor readings. The backend will compute
+  mental load, stress index, focus stability and fatigue score.
+</p>
+
+<form method="POST" class="form-grid">
+
+  <div class="form-section">
+    <h2>Basic Info</h2>
+    <label>
+      Name
+      <input type="text" name="name" placeholder="Optional">
+    </label>
+    <label>
+      Age
+      <input type="number" name="age" min="0" max="120" required>
+    </label>
+  </div>
+
+  <div class="form-section">
+    <h2>Sleep & Work</h2>
+    <label>
+      Average sleep (hours per night)
+      <input type="number" step="0.1" name="sleep_hours" min="0" max="16" required>
+    </label>
+    <label>
+      Sleep quality (1 = very poor, 5 = excellent)
+      <input type="number" name="sleep_quality" min="1" max="5" value="3" required>
+    </label>
+    <label>
+      Work hours per day
+      <input type="number" step="0.1" name="work_hours" min="0" max="16" required>
+    </label>
+    <label>
+      Work type
+      <select name="work_type">
+        <option value="desk">Desk / Computer-heavy</option>
+        <option value="field">Field work</option>
+        <option value="creative">Creative / Design</option>
+        <option value="mixed">Mixed</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="form-section">
+    <h2>Screen Time & Focus</h2>
+    <label>
+      Screen time (hours per day)
+      <input type="number" step="0.1" name="screen_time_hours" min="0" max="24" required>
+    </label>
+    <label class="checkbox-inline">
+      <input type="checkbox" name="late_night_screen">
+      I use screens 1 hour before sleep (late-night screen exposure)
+    </label>
+    <label>
+      Self-reported stress (1 = very low, 10 = extremely high)
+      <input type="number" name="self_reported_stress" min="1" max="10" required>
+    </label>
+    <label>
+      Focus pattern
+      <select name="focus_pattern">
+        <option value="easily_distracted">Easily distracted</option>
+        <option value="moderate_focus">Moderate focus</option>
+        <option value="deep_work_blocks">Deep work in blocks</option>
+        <option value="hyperfocused">Hyperfocused / lose track of time</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="form-section">
+    <h2>Neurotech Sensor Metrics</h2>
+    <label>
+      Heart Rate Variability (ms)
+      <input type="number" step="0.1" name="hrv" min="0" max="300" required>
+    </label>
+    <label>
+      Skin conductance level
+      <input type="number" step="0.1" name="skin_conductance" min="0" max="50" required>
+    </label>
+    <label>
+      Focus level (sensor index)
+      <input type="number" step="0.1" name="focus_level_sensor" min="0" max="10" required>
+    </label>
+    <label>
+      Fatigue level (sensor index)
+      <input type="number" step="0.1" name="fatigue_level" min="0" max="10" required>
+    </label>
+  </div>
+
+  <div class="form-section">
+    <h2>Wearable Device</h2>
+    <label>
+      Device name
+      <input type="text" name="device_name" placeholder="e.g. NeuroBand Pro">
+    </label>
+    <label>
+      Device ID
+      <input type="text" name="device_id" placeholder="e.g. NB-123456">
+    </label>
+    <label class="checkbox-inline">
+      <input type="checkbox" name="is_paired">
+      Device is paired and actively streaming data
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn primary">Compute Wellness Scores</button>
+    <a href="{{ url_for('index') }}" class="btn secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Wellness Dashboard</h1>
+<p class="subtitle">
+  Overview of mental load, stress, focus stability, and fatigue scores across all assessments.
+</p>
+
+{% if not assessments %}
+  <p>No assessments yet. <a href="{{ url_for('new_assessment') }}">Run your first one</a>.</p>
+{% else %}
+<div class="cards-grid">
+  <div class="card metric-card">
+    <h3>Avg Mental Load</h3>
+    <p class="metric-value">{{ summary.avg_mental_load }}</p>
+    <p class="metric-label">Higher = heavier cognitive workload</p>
+  </div>
+  <div class="card metric-card">
+    <h3>Avg Stress Index</h3>
+    <p class="metric-value">{{ summary.avg_stress_index }}</p>
+    <p class="metric-label">Combined self-report + sensor stress</p>
+  </div>
+  <div class="card metric-card">
+    <h3>Avg Focus Stability</h3>
+    <p class="metric-value">{{ summary.avg_focus_stability }}</p>
+    <p class="metric-label">Higher = more stable focus</p>
+  </div>
+  <div class="card metric-card">
+    <h3>Avg Fatigue Score</h3>
+    <p class="metric-value">{{ summary.avg_fatigue_score }}</p>
+    <p class="metric-label">Higher = more tired / drained</p>
+  </div>
+</div>
+
+<section class="latest-section">
+  <h2>Latest Assessment</h2>
+  <div class="card latest-card">
+    <h3>{{ summary.latest.name or "Anonymous User" }}</h3>
+    <p class="timestamp">Recorded at {{ summary.latest.created_at.strftime("%d %b %Y, %H:%M") }}</p>
+    <div class="latest-grid">
+      <div>
+        <h4>Mental Load</h4>
+        <p>{{ summary.latest.mental_load_score }}</p>
+      </div>
+      <div>
+        <h4>Stress Index</h4>
+        <p>{{ summary.latest.stress_index }}</p>
+      </div>
+      <div>
+        <h4>Focus Stability</h4>
+        <p>{{ summary.latest.focus_stability }}</p>
+      </div>
+      <div>
+        <h4>Fatigue Score</h4>
+        <p>{{ summary.latest.fatigue_score }}</p>
+      </div>
+    </div>
+    <p class="note">
+      Note: These scores are educational estimates only, not medical diagnostics.
+    </p>
+  </div>
+</section>
+
+<section class="chart-section">
+  <h2>Stress & Mental Load Over Time</h2>
+  <canvas id="stressChart"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const chartLabels = {{ chart_data.labels | tojson }};
+  const stressValues = {{ chart_data.stress_values | tojson }};
+  const mentalValues = {{ chart_data.mental_values | tojson }};
+</script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+{% endif %}
+{% endblock %}
+
